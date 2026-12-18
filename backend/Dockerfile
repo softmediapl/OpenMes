@@ -8,9 +8,9 @@ RUN go test -p 2 ./internal/... ./cmd/rr/...
 RUN go build -p 2 -trimpath -ldflags="-s -w -X github.com/roadrunner-server/roadrunner/v2025/internal/meta.version=2025.1.15-security20261120 -X github.com/roadrunner-server/roadrunner/v2025/internal/meta.buildTime=2026-11-20T00:00:00Z" -o /usr/bin/rr ./cmd/rr && /usr/bin/rr -v
 
 # Keep the PHP 8.3 security release, without a language-version migration.
-FROM php:8.3.37-fpm-alpine3.24@sha256:8e8db93687494e48607b70cc7f7e9414d1cda0a393dfac5dae2580dff66a9fa4
+FROM php:8.3.38-fpm-alpine3.24@sha256:03482bdb1bb4b96ef1c503a060e41e6cd5193adaf71eb3e17b26a968a2dcdc5f
 
-RUN php -r 'if (PHP_VERSION_ID < 80337 || PHP_MAJOR_VERSION !== 8 || PHP_MINOR_VERSION !== 3) exit(1);'
+RUN php -r 'if (PHP_VERSION_ID < 80338 || PHP_MAJOR_VERSION !== 8 || PHP_MINOR_VERSION !== 3) exit(1);'
 RUN printf 'session.upload_progress.enabled=0\n' > /usr/local/etc/php/conf.d/zzz-session-security.ini
 
 # Install system dependencies
